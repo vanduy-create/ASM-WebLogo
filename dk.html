@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>MyKingdom - Tạo Tài Khoản</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f9f9f9;
+    }
+    header {
+      background: #fff;
+      border-bottom: 2px solid #ddd;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    header .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #ff3366;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 15px;
+    }
+    nav ul li {
+      display: inline;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: #333;
+    }
+    .form-container {
+      max-width: 400px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .form-container h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .form-container label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+    .form-container input {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    .form-container button {
+      width: 100%;
+      padding: 10px;
+      background: #e60000;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .form-container .login-link {
+      text-align: center;
+      margin-top: 10px;
+    }
+    .social-login {
+      text-align: center;
+      margin-top: 15px;
+    }
+    .social-login img {
+      width: 32px;
+      margin: 0 5px;
+      cursor: pointer;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #eee;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">MYKINGDOM</div>
+    <nav>
+      <ul>
+        <li><a href="#">Trang chủ</a></li>
+        <li><a href="#">Cửa hàng</a></li>
+        <li><a href="#">Giới thiệu</a></li>
+        <li><a href="#">Tin tức</a></li>
+        <li><a href="#">Tài khoản</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="form-container">
+    <h2>Tạo Tài Khoản</h2>
+    <form>
+      <label for="name">Họ và tên*</label>
+      <input type="text" id="name" name="name" required>
+
+      <label for="email">Email*</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="username">Tên đăng nhập*</label>
+      <input type="text" id="username" name="username" required>
+
+      <label for="password">Mật khẩu*</label>
+      <input type="password" id="password" name="password" required>
+
+      <label for="confirm">Nhập lại mật khẩu*</label>
+      <input type="password" id="confirm" name="confirm" required>
+
+      <button type="submit">Đăng Ký</button>
+    </form>
+    <div class="login-link">
+      Đã có tài khoản? <a href="#">Đăng nhập</a>
+    </div>
+    <div class="social-login">
+      <p>Hoặc đăng nhập bằng:</p>
+      <img src="facebook-icon.png" alt="Facebook">
+      <img src="google-icon.png" alt="Google">
+      <img src="other-icon.png" alt="Other">
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 MyKingdom</p>
+    <div>
+      <a href="#">Facebook</a> | <a href="#">Instagram</a> | <a href="#">YouTube</a>
+    </div>
+  </footer>
+</body>
+</html>

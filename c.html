@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToyStore - Full Website System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #ee4d2d; --secondary: #fbb03b; --dark: #333; --light: #f4f4f4; }
+        body { font-family: 'Be Vietnam Pro', sans-serif; margin: 0; padding: 0; background: var(--light); color: var(--dark); }
+        
+        /* Navigation & Header */
+        header { background: white; padding: 10px 5%; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--primary); sticky: top; }
+        .logo { font-weight: bold; font-size: 24px; color: var(--primary); cursor: pointer; }
+        nav { background: white; text-align: center; padding: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        nav a { margin: 0 15px; text-decoration: none; color: var(--dark); font-weight: 600; cursor: pointer; }
+        nav a:hover { color: var(--primary); }
+
+        /* Page Management */
+        .page { display: none; padding: 20px 5%; min-height: 80vh; }
+        .active { display: block; }
+
+        /* Home Page Layout */
+        .home-container { display: flex; gap: 20px; }
+        .sidebar { width: 20%; background: white; padding: 15px; border-radius: 8px; height: fit-content; }
+        .main-content { width: 80%; }
+        .banner { width: 100%; height: 300px; background: #ddd; margin-bottom: 20px; border-radius: 8px; display: flex; align-items: center; justify-content: center; background: linear-gradient(45deg, #ee4d2d, #fbb03b); color: white; }
+        
+        /* Product Grid */
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; }
+        .product-card { background: white; padding: 15px; border-radius: 8px; text-align: center; cursor: pointer; transition: 0.2s; }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .product-card img { width: 100%; border-radius: 5px; margin-bottom: 10px; }
+        .price { color: var(--primary); font-weight: bold; }
+
+        /* Detail Page */
+        .detail-container { display: flex; gap: 40px; background: white; padding: 30px; border-radius: 8px; }
+        .detail-img { width: 40%; }
+        .detail-info { width: 60%; }
+        .btn { padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; }
+        .btn-buy { background: var(--primary); color: white; }
+        .btn-cart { background: var(--secondary); color: white; }
+
+        /* Cart & Checkout */
+        table { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; }
+        th, td { padding: 15px; border-bottom: 1px solid #eee; text-align: left; }
+        .checkout-form { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; background: white; padding: 20px; }
+        input { padding: 10px; border: 1px solid #ddd; border-radius: 4px; width: 100%; box-sizing: border-box; }
+
+        /* Login */
+        .login-box { max-width: 400px; margin: 50px auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+
+        footer { background: var(--dark); color: white; padding: 30px 5%; margin-top: 40px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo" onclick="showPage('home')">TOYSTORE</div>
+        <div class="user-menu">
+            <span onclick="showPage('cart')" style="cursor:pointer">🛒 Giỏ hàng</span> | 
+            <span onclick="showPage('login')" style="cursor:pointer">👤 Đăng nhập</span>
+        </div>
+    </header>
+
+    <nav>
+        <a onclick="showPage('home')">TRANG CHỦ</a>
+        <a href="#">LEGO CITY</a>
+        <a href="#">TECHNIC</a>
+        <a href="#">NINJAGO</a>
+        <a onclick="showPage('cart')">GIỎ HÀNG</a>
+    </nav>
+
+    <div id="home" class="page active">
+        <div class="banner"><h1>PROMOTION BANNER (LEGO AIRPLANE)</h1></div>
+        <div class="home-container">
+            <aside class="sidebar">
+                <h3>DANH MỤC</h3>
+                <p>Lego City</p><p>Lego Technic</p><p>Lego Star Wars</p>
+            </aside>
+            <main class="main-content">
+                <h2>SẢN PHẨM MỚI</h2>
+                <div class="product-grid">
+                    <div class="product-card" onclick="showPage('detail')">
+                        <img src="https://via.placeholder.com/200" alt="Lego">
+                        <h4>Lego Technic - Siêu Xe</h4>
+                        <p class="price">1.500.000đ</p>
+                    </div>
+                    <div class="product-card" onclick="showPage('detail')">
+                        <img src="https://via.placeholder.com/200" alt="Lego">
+                        <h4>Lego City - Trạm Cảnh Sát</h4>
+                        <p class="price">890.000đ</p>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div id="detail" class="page">
+        <div class="detail-container">
+            <div class="detail-img"><img src="https://via.placeholder.com/400" width="100%"></div>
+            <div class="detail-info">
+                <h1>Lego Technic - Siêu Xe Đua F1</h1>
+                <h2 class="price">1.500.000đ</h2>
+                <p>Mô tả sản phẩm: Bộ lắp ráp cao cấp với 1000+ mảnh ghép, phù hợp lứa tuổi 12+...</p>
+                <button class="btn btn-cart" onclick="showPage('cart')">THÊM VÀO GIỎ</button>
+                <button class="btn btn-buy" onclick="showPage('checkout')">MUA NGAY</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="cart" class="page">
+        <h2>GIỎ HÀNG CỦA BẠN</h2>
+        <table>
+            <tr><th>Sản phẩm</th><th>Giá</th><th>Số lượng</th><th>Tổng</th></tr>
+            <tr><td>Lego Technic - Siêu Xe</td><td>1.500.000đ</td><td>1</td><td>1.500.000đ</td></tr>
+        </table>
+        <br>
+        <button class="btn btn-buy" onclick="showPage('checkout')" style="float:right">TIẾN HÀNH THANH TOÁN</button>
+    </div>
+
+    <div id="checkout" class="page">
+        <h2>THÔNG TIN THANH TOÁN</h2>
+        <div class="checkout-form">
+            <div>
+                <h3>Địa chỉ giao hàng</h3>
+                <input type="text" placeholder="Họ và tên"><br><br>
+                <input type="text" placeholder="Số điện thoại"><br><br>
+                <input type="text" placeholder="Địa chỉ chi tiết">
+            </div>
+            <div>
+                <h3>Phương thức thanh toán</h3>
+                <label><input type="radio" name="pay"> Chuyển khoản ngân hàng</label><br>
+                <label><input type="radio" name="pay"> Thanh toán khi nhận hàng (COD)</label>
+                <br><br>
+                <button class="btn btn-buy" onclick="alert('Đặt hàng thành công!')">ĐẶT HÀNG</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="login" class="page">
+        <div class="login-box">
+            <h2 style="text-align:center">ĐĂNG NHẬP</h2>
+            <input type="text" placeholder="Tên đăng nhập/Email"><br><br>
+            <input type="password" placeholder="Mật khẩu"><br><br>
+            <button class="btn btn-buy" style="width:100%">ĐĂNG NHẬP</button>
+            <p style="text-align:center">Chưa có tài khoản? <a href="#">Đăng ký ngay</a></p>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2024 ToyStore - Hệ thống đồ chơi lắp ráp hàng đầu Việt Nam</p>
+    </footer>
+
+    <script>
+        function showPage(pageId) {
+            // Ẩn tất cả các trang
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(p => p.classList.remove('active'));
+            
+            // Hiện trang được chọn
+            document.getElementById(pageId).classList.add('active');
+            
+            // Cuộn lên đầu trang
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>

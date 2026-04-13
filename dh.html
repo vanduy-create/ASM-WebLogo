@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToyStore - Full Website System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #ee4d2d; --secondary: #fbb03b; --dark: #333; --light: #f4f4f4; --blue: #3b5998; }
+        body { font-family: 'Be Vietnam Pro', sans-serif; margin: 0; padding: 0; background: var(--light); color: var(--dark); line-height: 1.6; }
+        
+        /* Navigation & Header */
+        header { background: white; padding: 10px 5%; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--primary); position: sticky; top: 0; z-index: 1000; }
+        .logo { font-weight: bold; font-size: 24px; color: var(--primary); cursor: pointer; }
+        .search-bar input { padding: 8px; width: 300px; border: 1px solid #ddd; border-radius: 4px 0 0 4px; outline: none; }
+        .search-bar button { background: var(--primary); color: white; border: none; padding: 8px 15px; border-radius: 0 4px 4px 0; cursor: pointer; }
+        
+        nav { background: white; text-align: center; padding: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        nav a { margin: 0 15px; text-decoration: none; color: var(--dark); font-weight: 600; cursor: pointer; transition: 0.3s; }
+        nav a:hover { color: var(--primary); }
+
+        /* Page Management */
+        .page { display: none; padding: 20px 5%; min-height: 80vh; animation: fadeIn 0.4s; }
+        .active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Layouts */
+        .home-container { display: flex; gap: 20px; }
+        .sidebar { width: 20%; background: white; padding: 15px; border-radius: 8px; height: fit-content; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .sidebar h3 { color: var(--primary); border-bottom: 2px solid var(--light); padding-bottom: 10px; }
+        .sidebar p { padding: 8px 0; border-bottom: 1px dashed #eee; cursor: pointer; }
+        .sidebar p:hover { color: var(--primary); padding-left: 5px; transition: 0.2s; }
+        
+        .main-content { width: 80%; }
+        .banner { width: 100%; height: 350px; background: linear-gradient(45deg, #ee4d2d, #fbb03b); border-radius: 8px; margin-bottom: 20px; display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem; text-align: center; }
+        
+        /* Product Grid */
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+        .product-card { background: white; padding: 15px; border-radius: 8px; text-align: center; cursor: pointer; transition: 0.3s; border: 1px solid transparent; }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.1); border-color: var(--secondary); }
+        .product-card img { width: 100%; border-radius: 5px; margin-bottom: 10px; }
+        .price { color: var(--primary); font-weight: bold; font-size: 1.1rem; }
+
+        /* Auth Pages (Login/Register) */
+        .auth-box { max-width: 450px; margin: 40px auto; background: white; padding: 35px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .auth-box h2 { text-align: center; color: var(--primary); margin-bottom: 25px; }
+        .auth-box input { padding: 12px; border: 1px solid #ddd; border-radius: 6px; width: 100%; box-sizing: border-box; margin-bottom: 15px; outline: none; }
+        .auth-box input:focus { border-color: var(--primary); }
+        .social-login { display: flex; gap: 10px; margin-top: 20px; }
+        .btn-social { flex: 1; padding: 10px; border: none; border-radius: 4px; color: white; cursor: pointer; font-size: 0.9rem; }
+
+        /* Common Buttons */
+        .btn { padding: 12px 20px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; transition: 0.3s; width: 100%; margin-top: 10px; }
+        .btn-buy { background: var(--primary); color: white; }
+        .btn-buy:hover { background: #d33a1b; }
+        .btn-secondary { background: var(--secondary); color: white; }
+
+        /* Cart & Table */
+        table { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; }
+        th, td { padding: 15px; border-bottom: 1px solid #eee; text-align: center; }
+        th { background: #fdfdfd; color: #777; }
+
+        footer { background: var(--dark); color: white; padding: 40px 5%; margin-top: 50px; text-align: center; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo" onclick="showPage('home')">TOYSTORE</div>
+        <div class="search-bar">
+            <input type="text" placeholder="Bạn muốn tìm đồ chơi gì?">
+            <button>TÌM</button>
+        </div>
+        <div class="user-menu">
+            <span onclick="showPage('cart')" style="cursor:pointer">🛒 Giỏ hàng (1)</span> | 
+            <span onclick="showPage('login')" style="cursor:pointer">👤 Đăng nhập</span>
+        </div>
+    </header>
+
+    <nav>
+        <a onclick="showPage('home')">TRANG CHỦ</a>
+        <a href="#">LEGO CITY</a>
+        <a href="#">LEGO TECHNIC</a>
+        <a href="#">KHUYẾN MÃI</a>
+        <a onclick="showPage('register')">ĐĂNG KÝ</a>
+    </nav>
+
+    <div id="home" class="page active">
+        <div class="banner">
+            <div>
+                <strong>BIG SALE 50%</strong><br>
+                <span>Thế giới Lego Máy Bay cực đỉnh</span>
+            </div>
+        </div>
+        <div class="home-container">
+            <aside class="sidebar">
+                <h3>DANH MỤC</h3>
+                <p>Lego Creator</p>
+                <p>Lego Ninjago</p>
+                <p>Lego Architecture</p>
+                <p>Đồ chơi STEM</p>
+            </aside>
+            <main class="main-content">
+                <h2 style="border-left: 5px solid var(--primary); padding-left: 15px;">SẢN PHẨM NỔI BẬT</h2>
+                <div class="product-grid">
+                    <div class="product-card" onclick="showPage('detail')">
+                        <img src="https://via.placeholder.com/220x180/fbb03b/fff?text=Lego+Titanic" alt="Lego">
+                        <h4>Mô hình Lego Titanic 10294</h4>
+                        <p class="price">4.500.000đ</p>
+                    </div>
+                    <div class="product-card" onclick="showPage('detail')">
+                        <img src="https://via.placeholder.com/220x180/ee4d2d/fff?text=Lego+Technic" alt="Lego">
+                        <h4>Lego Technic Ferrari 488</h4>
+                        <p class="price">1.250.000đ</p>
+                    </div>
+                    <div class="product-card" onclick="showPage('detail')">
+                        <img src="https://via.placeholder.com/220x180/3b5998/fff?text=Lego+City" alt="Lego">
+                        <h4>Lego City Ocean Explorer</h4>
+                        <p class="price">750.000đ</p>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div id="login" class="page">
+        <div class="auth-box">
+            <h2>ĐĂNG NHẬP</h2>
+            <input type="text" placeholder="Tên đăng nhập hoặc Email">
+            <input type="password" placeholder="Mật khẩu">
+            <button class="btn btn-buy">ĐĂNG NHẬP</button>
+            <p style="text-align:center; margin-top: 15px;">
+                Quên mật khẩu? | <a href="#" onclick="showPage('register')" style="color: var(--primary); text-decoration: none; font-weight: bold;">Đăng ký ngay</a>
+            </p>
+            <div class="social-login">
+                <button class="btn-social" style="background:#3b5998">Facebook</button>
+                <button class="btn-social" style="background:#db4437">Google</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="register" class="page">
+        <div class="auth-box">
+            <h2>TẠO TÀI KHOẢN</h2>
+            <p style="text-align:center; color: #666; font-size: 0.9rem;">Trở thành thành viên để nhận ưu đãi hấp dẫn</p>
+            <input type="text" placeholder="Họ và tên của bạn">
+            <input type="email" placeholder="Địa chỉ Email">
+            <input type="text" placeholder="Số điện thoại">
+            <input type="password" placeholder="Mật khẩu (ít nhất 6 ký tự)">
+            <input type="password" placeholder="Xác nhận mật khẩu">
+            
+            <div style="font-size: 0.85rem; margin-bottom: 15px;">
+                <input type="checkbox" style="width: auto; margin-right: 10px;"> Tôi đồng ý với Điều khoản và Chính sách của ToyStore
+            </div>
+            
+            <button class="btn btn-secondary" onclick="alert('Đăng ký thành công!')">ĐĂNG KÝ NGAY</button>
+            <p style="text-align:center; margin-top: 15px;">
+                Đã có tài khoản? <a href="#" onclick="showPage('login')" style="color: var(--primary); text-decoration: none; font-weight: bold;">Đăng nhập</a>
+            </p>
+        </div>
+    </div>
+
+    <div id="cart" class="page">
+        <h2>GIỎ HÀNG CỦA BẠN</h2>
+        <table>
+            <thead>
+                <tr><th>Sản phẩm</th><th>Đơn giá</th><th>Số lượng</th><th>Thành tiền</th><th>Thao tác</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><img src="https://via.placeholder.com/50" align="absmiddle"> Lego Titanic 10294</td>
+                    <td>4.500.000đ</td>
+                    <td><input type="number" value="1" style="width: 50px; padding: 5px;"></td>
+                    <td class="price">4.500.000đ</td>
+                    <td><button style="color:red; border:none; background:none; cursor:pointer">Xóa</button></td>
+                </tr>
+            </tbody>
+        </table>
+        <div style="text-align: right; margin-top: 20px;">
+            <h3>Tổng cộng: <span class="price">4.500.000đ</span></h3>
+            <button class="btn btn-buy" style="width: 250px;" onclick="showPage('checkout')">THANH TOÁN NGAY</button>
+        </div>
+    </div>
+
+    <div id="checkout" class="page">
+        <h2>HOÀN TẤT ĐẶT HÀNG</h2>
+        <div style="display: flex; gap: 30px;">
+            <div style="flex: 2; background: white; padding: 25px; border-radius: 8px;">
+                <h3>Thông tin giao hàng</h3>
+                <input type="text" placeholder="Họ và tên người nhận">
+                <input type="text" placeholder="Số điện thoại">
+                <input type="text" placeholder="Địa chỉ nhận hàng (Số nhà, Tên đường...)">
+                <textarea placeholder="Ghi chú thêm về đơn hàng" style="width: 100%; height: 100px; padding: 10px; border: 1px solid #ddd; border-radius: 6px;"></textarea>
+            </div>
+            <div style="flex: 1; background: #fff8f7; padding: 25px; border-radius: 8px; border: 1px solid var(--primary);">
+                <h3>Đơn hàng</h3>
+                <p>Sản phẩm: <strong>1</strong></p>
+                <p>Phí vận chuyển: <strong>Miễn phí</strong></p>
+                <hr>
+                <h3>Tổng: <span class="price">4.500.000đ</span></h3>
+                <button class="btn btn-buy" onclick="alert('Đã nhận đơn hàng của bạn!')">XÁC NHẬN ĐẶT HÀNG</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p><strong>TOYSTORE VIETNAM</strong></p>
+        <p>Địa chỉ: Tầng 5, Tòa nhà Toy, Quận 1, TP.HCM</p>
+        <p>Hotline: 1900 1234 - Email: contact@toystore.vn</p>
+        <div style="margin-top: 20px; font-size: 0.8rem; opacity: 0.7;">
+            © 2024 Bản quyền thuộc về ToyStore Project.
+        </div>
+    </footer>
+
+    <script>
+        // Hàm chuyển đổi giữa các màn hình (Mapping)
+        function showPage(pageId) {
+            // Ẩn tất cả các trang bằng cách bỏ class active
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(p => p.classList.remove('active'));
+            
+            // Hiển thị trang được gọi bằng ID
+            const targetPage = document.getElementById(pageId);
+            if(targetPage) {
+                targetPage.classList.add('active');
+            }
+            
+            // Luôn cuộn lên đầu trang khi chuyển màn
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

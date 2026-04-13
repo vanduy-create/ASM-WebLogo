@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToyStore - Thế Giới Đồ Chơi Lắp Ráp</title>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Cơ bản để định hình khung giống ảnh */
+        body { font-family: 'Be Vietnam Pro', sans-serif; margin: 0; padding: 0; background-color: #f9f9f9; }
+        header { background: white; padding: 10px 5%; border-bottom: 2px solid #ee4d2d; display: flex; justify-content: space-between; align-items: center; }
+        nav { background: #fff; padding: 10px; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        nav a { margin: 0 15px; text-decoration: none; color: #333; fontWeight: 600; }
+        
+        .banner { width: 100%; height: 400px; background: url('https://via.placeholder.com/1200x400') center/cover; position: relative; }
+        
+        .container { display: flex; padding: 20px 5%; gap: 20px; }
+        
+        /* Sidebar bên trái như trong hình Desktop-3 */
+        .sidebar { width: 20%; background: white; padding: 15px; border-radius: 8px; }
+        .sidebar h3 { color: #ee4d2d; border-bottom: 1px solid #ddd; padding-bottom: 10px; }
+        .sidebar ul { list-style: none; padding: 0; }
+        .sidebar li { padding: 10px 0; border-bottom: 1px dashed #eee; cursor: pointer; }
+
+        /* Danh sách sản phẩm */
+        .main-content { width: 80%; }
+        .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .product-card { background: white; padding: 10px; border-radius: 8px; text-align: center; transition: 0.3s; }
+        .product-card:hover { box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .product-card img { width: 100%; border-radius: 5px; }
+        .product-card h4 { font-size: 14px; margin: 10px 0; height: 40px; overflow: hidden; }
+        .price { color: #ee4d2d; font-weight: bold; }
+
+        footer { background: #333; color: white; padding: 40px 5%; margin-top: 50px; display: flex; justify-content: space-between; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="https://via.placeholder.com/150x50?text=LOGO+TOY" alt="Logo">
+        </div>
+        <div class="search-bar">
+            <input type="text" placeholder="Tìm kiếm sản phẩm..." style="padding: 8px; width: 300px; border: 1px solid #ddd; border-radius: 4px;">
+            <button style="background: #ee4d2d; color: white; border: none; padding: 8px 15px; cursor: pointer;">Tìm</button>
+        </div>
+        <div class="user-menu">
+            <span>Giỏ hàng (0)</span> | <span>Đăng nhập</span>
+        </div>
+    </header>
+
+    <nav>
+        <a href="#">TRANG CHỦ</a>
+        <a href="#">SẢN PHẨM</a>
+        <a href="#">KHUYẾN MÃI</a>
+        <a href="#">TIN TỨC</a>
+        <a href="#">LIÊN HỆ</a>
+    </nav>
+
+    <section class="banner">
+        </section>
+
+    <div class="container">
+        <aside class="sidebar">
+            <h3>DANH MỤC</h3>
+            <ul>
+                <li>Lego City</li>
+                <li>Lego Technic</li>
+                <li>Lego Ninjago</li>
+                <li>Lego Star Wars</li>
+                <li>Đồ chơi giáo dục</li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <h2 style="text-transform: uppercase; color: #444;">Sản phẩm nổi bật</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/200" alt="Product">
+                    <h4>Bộ Lắp Ráp Tàu Titanic (Cỡ Lớn)</h4>
+                    <p class="price">4.500.000đ</p>
+                    <button style="background: #fbb03b; border: none; color: white; padding: 5px 10px; border-radius: 3px; cursor: pointer;">Thêm vào giỏ</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/200" alt="Product">
+                    <h4>Máy Bay Cánh Cam Retro</h4>
+                    <p class="price">1.200.000đ</p>
+                    <button style="background: #fbb03b; border: none; color: white; padding: 5px 10px; border-radius: 3px; cursor: pointer;">Thêm vào giỏ</button>
+                </div>
+                </div>
+        </main>
+    </div>
+
+    <footer>
+        <div class="info">
+            <h4>THÔNG TIN LIÊN HỆ</h4>
+            <p>Địa chỉ: 123 Đường ABC, Hà Nội</p>
+            <p>Email: hotro@toystore.vn</p>
+        </div>
+        <div class="social">
+            <h4>KẾT NỐI VỚI CHÚNG TÔI</h4>
+            <p>Facebook | Youtube | Instagram</p>
+        </div>
+        <div class="payment">
+            <h4>PHƯƠNG THỨC THANH TOÁN</h4>
+            <img src="https://via.placeholder.com/150x30?text=Visa+Momo+ATM" alt="Payment">
+        </div>
+    </footer>
+
+</body>
+</html>

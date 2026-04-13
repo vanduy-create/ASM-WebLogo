@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>MyKingdom - Đăng nhập & Đăng ký</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header {
+      background: #fff;
+      border-bottom: 2px solid #ddd;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header .logo {font-size:24px; font-weight:bold; color:#ff3366;}
+    nav ul {list-style:none; display:flex; gap:15px; margin:0; padding:0;}
+    nav ul li a {text-decoration:none; color:#333;}
+
+    main {
+      flex: 1; /* đẩy footer xuống cuối */
+    }
+
+    .form-container {
+      max-width:400px;
+      margin:40px auto;
+      background:#fff;
+      padding:20px;
+      border-radius:8px;
+      box-shadow:0 0 10px rgba(0,0,0,0.1);
+    }
+    .form-container h2 {text-align:center; margin-bottom:20px;}
+    .form-container label {display:block; margin-bottom:5px; font-weight:bold;}
+    .form-container input {
+      width:100%; padding:8px; margin-bottom:15px;
+      border:1px solid #110c0c; border-radius:4px;
+    }
+    .form-container button {
+      width:100%; padding:10px;
+      background:#cc0b0b; color:#fff;
+      border:none; border-radius:4px;
+      font-size:16px; cursor:pointer;
+    }
+    .extra-links {text-align:center; margin-top:10px;}
+    .social-login {text-align:center; margin-top:15px;}
+    .social-login img {width:32px; margin:0 5px; cursor:pointer;}
+
+    /* Footer */
+    footer {
+      text-align:center;
+      padding:40px 20px;
+      background:url('foter.jpg') center/cover no-repeat;
+      color:#fff;
+      position:relative;
+      margin-top:0; /* bỏ khoảng cách thừa */
+    }
+    footer::before {
+      content:"";
+      position:absolute;
+      top:0; left:0; right:0; bottom:0;
+      background:rgba(0,0,0,0.5);
+    }
+    footer p, footer div {
+      position:relative;
+      z-index:1;
+    }
+    footer a {
+      color:#ffcc00;
+      text-decoration:none;
+      margin:0 8px;
+    }
+    footer a:hover {text-decoration:underline;}
+
+    .hidden {display:none;}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">MYKINGDOM</div>
+    <nav>
+      <ul>
+        <li><a href="#">Trang chủ</a></li>
+        <li><a href="#">Cửa hàng</a></li>
+        <li><a href="#">Giới thiệu</a></li>
+        <li><a href="#">Tin tức</a></li>
+        <li><a href="#">Tài khoản</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <!-- Form Đăng nhập -->
+    <div class="form-container" id="login-form">
+      <h2>Đăng nhập tài khoản</h2>
+      <form>
+        <label for="login-email">Email*</label>
+        <input type="email" id="login-email" name="login-email" required>
+
+        <label for="login-password">Mật khẩu*</label>
+        <input type="password" id="login-password" name="login-password" required>
+
+        <button type="submit">Đăng Nhập</button>
+      </form>
+      <div class="extra-links">
+        <a href="#">Quên mật khẩu?</a><br>
+        Bạn chưa có tài khoản? <a href="#" onclick="showRegister()">Đăng ký tài khoản</a>
+      </div>
+      <div class="social-login">
+        <p>Hoặc đăng nhập bằng:</p>
+        <img src="fb.jpg" alt="Facebook">
+        <img src="gg.png" alt="Google">
+        <img src="tw.jpg" alt="Twitter">
+      </div>
+    </div>
+
+    <!-- Form Đăng ký -->
+    <div class="form-container hidden" id="register-form">
+      <h2>Tạo Tài Khoản</h2>
+      <form>
+        <label for="name">Họ và tên*</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="email">Email*</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="username">Tên đăng nhập*</label>
+        <input type="text" id="username" name="username" required>
+
+        <label for="password">Mật khẩu*</label>
+        <input type="password" id="password" name="password" required>
+
+        <label for="confirm">Nhập lại mật khẩu*</label>
+        <input type="password" id="confirm" name="confirm" required>
+
+        <button type="submit">Đăng Ký</button>
+      </form>
+      <div class="extra-links">
+        Đã có tài khoản? <a href="#" onclick="showLogin()">Đăng nhập</a>
+      </div>
+      <div class="social-login">
+        <p>Phương thức đăng ký khác:</p>
+        <img src="fb.jpg" alt="Facebook">
+        <img src="ig.jpg" width="60" height="35" alt="Instagram">
+        <img src="tt.jpg" width="35" height="37" alt="TikTok">
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 MyKingdom - All rights reserved</p>
+    <div>
+      <a href="#">Facebook</a> | 
+      <a href="#">Instagram</a> | 
+      <a href="#">YouTube</a> | 
+      <a href="#">TikTok</a>
+    </div>
+  </footer>
+
+  <script>
+    function showRegister() {
+      document.getElementById("login-form").classList.add("hidden");
+      document.getElementById("register-form").classList.remove("hidden");
+    }
+    function showLogin() {
+      document.getElementById("register-form").classList.add("hidden");
+      document.getElementById("login-form").classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>
